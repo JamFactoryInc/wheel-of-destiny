@@ -1,0 +1,176 @@
+.buttons,
+.columns,
+#editor span.editor-field,
+#options span.editor-field {
+    display: flex;
+    justify-content: space-around;
+}
+
+#editor .buttons,
+#options .buttons {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+#editor,
+#options {
+    background-color: var(--window);
+    position: absolute;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    min-width: 5in;
+}
+
+#editor,
+#options {
+    z-index: 1;
+    display: none;
+    background-color: var(--window-backdrop);
+}
+#open-options:hover {
+    cursor: pointer;
+    color: white;
+}
+
+#editor span.editor-field,
+#options span.editor-field {
+    height: auto;
+}
+
+.deleted-team {
+    display: none !important;
+}
+
+#editor label,
+#options label {
+    display: flex;
+    align-items: center;
+    height: 2em;
+    padding: 0.5em;
+    color: var(--window-text);
+}
+
+#editor input,
+#options input[type="text"] {
+    background-color: var(--window-backdrop-dark) !important;
+    outline: var(--color) solid 1px !important;
+    color: var(--window-text) !important;
+}
+
+.spacer {
+    background-color: #0000 !important;
+    font-size: 1.3rem;
+    text-align: center;
+    color: var(--window-text);
+    padding-top: 1rem;
+    text-wrap: nowrap;
+    white-space: nowrap;
+}
+
+button,
+.column,
+#editor span input,
+#options span input {
+    font-size: 1rem;
+    padding: 1rem;
+    background-color: var(--color);
+    color: var(--window-text);
+    border: none;
+    width: 30%;
+}
+
+.column,
+#editor span input,
+#options span input {
+    min-width: 30%;
+    max-width: 30%;
+}
+
+.team-selector {
+    margin: 1rem;
+}
+
+.team-selector:hover {
+    cursor: pointer;
+}
+
+.colour-picker,
+#editor span button,
+#options span button {
+    margin: 0.5rem 0;
+    min-height: 3rem;
+    min-width: 3rem;
+}
+
+.spacer {
+    min-width: 4rem;
+}
+
+.column {
+    background-color: #0000 !important;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.columns {
+    max-width: 100%;
+    margin-top: 1rem;
+}
+
+#chart:hover {
+    cursor: pointer;
+}
+
+#fields,
+#teams {
+    height: fit-content;
+    overflow: auto;
+    padding: 1rem 1rem;
+}
+
+#open-options,
+#open-editor {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    width: unset;
+    font-size: 2em;
+    background-color: #0000;
+    padding: 0;
+    margin: 0;
+    border: none;
+    color: #fffa;
+}
+#open-editor {
+    top: 4rem;
+}
+
+.menu {
+    display: flex;
+    width: 100%;
+}
+
+.menu .tab {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.tab h2 {
+    padding: 0.5rem 2rem;
+    width: 50%;
+    text-align: center;
+    transition: background-color 0.3s;
+    color: var(--window-text);
+    border-bottom: var(--light-color) 0.2rem solid;
+}
+.tab:hover > h2 {
+    border-bottom-color: var(--med-color);
+}
+.tab.selected h2 {
+    border-bottom-color: var(--color);
+}

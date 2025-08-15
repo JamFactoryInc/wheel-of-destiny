@@ -1,0 +1,102 @@
+:root {
+    --team-color: hsl(11, 100%, 59%);
+    --dark-color: var(--team-color);
+    --color: var(--team-color);
+    --med-color: color-mix(in srgb, white, var(--team-color));
+    --light-color: color-mix(in srgb, white, var(--med-color));
+    --shift-color: hsl(0, 0%, 74%);
+    --window: white;
+    --window-backdrop: hsl(0, 0%, 90%);
+    --window-text: black;
+    --version-color: var(--team-color);
+    --window-backdrop-dark: hsl(0, 0%, 85%);
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", Arial, Helvetica, sans-serif;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: var(--shift-color);
+    background: linear-gradient(
+        300deg,
+        var(--shift-color) 0%,
+        var(--dark-color) 100%
+    );
+}
+
+#wod {
+    color: #fff8;
+    position: fixed;
+    bottom: 2.3rem;
+    right: 1rem;
+    text-align: end;
+    letter-spacing: -1px;
+    font-size: 1.5rem;
+}
+
+#ver {
+    color: var(--version-color);
+    position: fixed;
+    bottom: 1.3rem;
+    right: 0.7rem;
+    text-align: end;
+    font-size: 1.1rem;
+    font-weight: bolder;
+    font-style: italic;
+}
+
+h1 {
+    color: white;
+    position: absolute;
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    top: 5%;
+    font-size: 3em;
+    font-weight: 100;
+    border-bottom: var(--team-color) solid 0.25rem;
+}
+
+#wheel {
+    width: 100%;
+    position: absolute;
+    display: flex;
+    filter: drop-shadow(1px 1px 10px #0007);
+    overflow: visible !important;
+}
+#chart {
+    width: 500px;
+    height: 500px;
+    overflow: visible !important;
+}
+
+#pointer {
+    margin: auto auto;
+    transform: translate(-35px, -17.5px);
+    filter: drop-shadow(-2px 0px 2px #000a);
+}
+
+.buttons button {
+    margin: 0 0.5rem;
+}
+
+.colour-picker,
+button {
+    border-radius: 0.5rem;
+}
+
+.colour-picker,
+button:not(#open-options) {
+    box-shadow: 0 2px 5px #0005;
+    transition: box-shadow 0.1s;
+}
+
+button:hover:not(#open-options) {
+    cursor: pointer;
+    background-color: var(--window-backdrop-dark) !important;
+    outline-color: var(--color) !important;
+    box-shadow: 0 1px 2px #0005;
+}

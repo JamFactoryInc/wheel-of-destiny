@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+    <head>
+        <link rel=preconnect href="https://fonts.gstatic.com">
+        <link rel=preconnect href="https://cdnjs.cloudflare.com">
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <title></title>
+        <meta name="description" content="" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="./css/style.css" />
+        <link rel="stylesheet" href="./css/celebration.css" />
+        <link rel="stylesheet" href="./css/colourpicker.css" />
+        <link rel="stylesheet" href="./css/lightswitch.css" />
+        <link rel="stylesheet" href="./css/editor.css" />
+    </head>
+    <body>
+        <!--[if lt IE 7]>
+            <p class="browsehappy">
+                You are using an <strong>outdated</strong> browser. Please
+                <a href="#">upgrade your browser</a> to improve your experience.
+            </p>
+        <![endif]-->
+        <label class="switch">
+            <input
+                id="darkmode-toggle"
+                type="checkbox"
+                onchange="toggleDarkMode()"
+            />
+            <span class="slider round"></span>
+        </label>
+        <span id="wod">Wheel of Destiny</span>
+        <span id="ver">v1.5.0</span>
+        <h1>Wheel of Destiny</h1>
+        <div id="celebrate">
+            <div id="celebrate-box">
+                <h2>Congratulations, <span id="name">undefined</span>!</h2>
+                <div class="buttons">
+                    <button
+                        style="
+                            background-color: var(--window);
+                            color: rgb(75, 107, 220);
+                        "
+                        onclick="commitResult()"
+                    >
+                        Use result
+                    </button>
+                    <button
+                        style="background-color: var(--window); color: red"
+                        onclick="stopCelebrate()"
+                    >
+                        Ignore Result
+                    </button>
+                </div>
+            </div>
+            <div class="fireworks-container"></div>
+        </div>
+        <button id="open-options" onclick="openEditor()">
+            <i class="fa fa-gear"></i>
+        </button>
+        <div id="options">
+            <div class="menu">
+                <div class="tab" onclick="openEditor()"><h2>People</h2></div>
+                <div class="tab selected"><h2>Teams</h2></div>
+            </div>
+            <div id="teams">
+                <div class="columns">
+                    <div class="column">Name</div>
+                    <div class="column">Selected</div>
+                    <div class="spacer">Colour</div>
+                    <div class="spacer"></div>
+                </div>
+            </div>
+            <div class="buttons">
+                <button
+                    style="
+                        background-color: var(--window);
+                        color: rgb(75, 107, 220);
+                    "
+                    onclick="saveTeamChanges()"
+                >
+                    Save
+                </button>
+                <button
+                    style="
+                        background-color: var(--window);
+                        color: rgb(47, 198, 62);
+                    "
+                    onclick="insertTeam(undefined, 1)"
+                >
+                    Add
+                </button>
+                <button
+                    style="background-color: var(--window); color: red"
+                    onclick="closeOptions()"
+                >
+                    Cancel
+                </button>
+            </div>
+        </div>
+        <div id="editor">
+            <div class="menu">
+                <div class="tab selected"><h2>People</h2></div>
+                <div class="tab" onclick="openOptions()"><h2>Teams</h2></div>
+            </div>
+            <div id="fields">
+                <div class="columns">
+                    <div class="column">Name</div>
+                    <div class="column">Weight</div>
+                    <div class="spacer"></div>
+                    <div class="spacer"></div>
+                </div>
+            </div>
+            <div class="buttons">
+                <button
+                    style="
+                        background-color: var(--window);
+                        color: rgb(75, 107, 220);
+                    "
+                    onclick="saveChanges()"
+                >
+                    Save
+                </button>
+                <button
+                    style="
+                        background-color: var(--window);
+                        color: rgb(47, 198, 62);
+                    "
+                    onclick="insertField(undefined, 1)"
+                >
+                    Add
+                </button>
+                <button
+                    style="background-color: var(--window); color: red"
+                    onclick="closeEditor()"
+                >
+                    Cancel
+                </button>
+            </div>
+        </div>
+        <div id="wheel" style="width: 500px">
+            <div id="chart"></div>
+            <div id="pointer">
+                <svg
+                    height="50"
+                    width="50"
+                    style="position: absolute; transform: translateY(-2)"
+                >
+                    <polygon points="45,15 50,0 10,15" style="fill: #999" />
+                </svg>
+                <svg
+                    height="50"
+                    width="50"
+                    style="position: absolute; transform: translateY(-2)"
+                >
+                    <polygon points="50,30 45,15 10,15" style="fill: #666" />
+                </svg>
+            </div>
+        </div>
+
+        <script src="https://d3js.org/d3.v6.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fireworks-js@latest/dist/fireworks.js?2"></script>
+        <script src="saveload.js"></script>
+        <script src="functions.js"></script>
+        <script src="index.js"></script>
+
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css?family=Nunito"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        />
+    </body>
+</html>
